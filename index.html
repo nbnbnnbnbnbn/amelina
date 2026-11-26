@@ -1,0 +1,1636 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Гатауллина Амелина Илфатовна — Портфолио студента ЮУрГТК</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <style>
+    /* Изолированные стили внутри корневого контейнера для безопасного переноса на Tilda (блок T123) */
+    .amelina-portfolio {
+      --bg-page: #f5fbf9;
+      --bg-card: #ffffff;
+      --bg-card-hover: #fafffe;
+      --bg-input: #f0f8f5;
+      --bg-header: rgba(245, 251, 249, 0.86);
+      --border-color: rgba(15, 76, 63, 0.09);
+      --border-hover: rgba(16, 163, 127, 0.38);
+      --text-main: #0f2923;
+      --text-secondary: #43615a;
+      --text-muted: #76948c;
+      --accent: #10a37f;
+      --accent-bright: #0c8a6b;
+      --accent-soft: rgba(16, 163, 127, 0.11);
+      --accent-glow: rgba(16, 163, 127, 0.24);
+      --dot-inactive: rgba(15, 76, 63, 0.14);
+      --card-shadow: 0 10px 30px rgba(15, 76, 63, 0.045);
+      --hero-gradient: radial-gradient(ellipse 75% 50% at 25% 0%, rgba(52, 211, 153, 0.2), transparent 72%);
+
+      font-family: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
+      background-color: var(--bg-page);
+      background-image: var(--hero-gradient);
+      background-repeat: no-repeat;
+      color: var(--text-main);
+      min-height: 100vh;
+      line-height: 1.6;
+      box-sizing: border-box;
+      transition: background-color 0.25s ease, color 0.25s ease;
+    }
+
+    /* Альтернативная тёмно-изумрудная тема при клике на иконку в шапке */
+    .amelina-portfolio.dark-theme {
+      --bg-page: #081210;
+      --bg-card: #0e1c19;
+      --bg-card-hover: #132521;
+      --bg-input: #0a1613;
+      --bg-header: rgba(8, 18, 16, 0.84);
+      --border-color: rgba(167, 243, 208, 0.1);
+      --border-hover: rgba(52, 211, 153, 0.4);
+      --text-main: #ecf9f5;
+      --text-secondary: #9ec2b8;
+      --text-muted: #658a80;
+      --accent: #10b981;
+      --accent-bright: #34d399;
+      --accent-soft: rgba(52, 211, 153, 0.14);
+      --accent-glow: rgba(16, 185, 129, 0.32);
+      --dot-inactive: rgba(236, 249, 245, 0.14);
+      --card-shadow: 0 12px 32px rgba(0, 0, 0, 0.28);
+      --hero-gradient: radial-gradient(ellipse 75% 50% at 25% 0%, rgba(16, 185, 129, 0.22), transparent 72%);
+    }
+
+    .amelina-portfolio *,
+    .amelina-portfolio *::before,
+    .amelina-portfolio *::after {
+      box-sizing: border-box;
+    }
+
+    .ap-container {
+      max-width: 1180px;
+      margin: 0 auto;
+      padding: 0 24px;
+    }
+
+    /* Шапка */
+    .ap-header {
+      position: sticky;
+      top: 0;
+      z-index: 50;
+      backdrop-filter: blur(14px);
+      -webkit-backdrop-filter: blur(14px);
+      background: var(--bg-header);
+      border-bottom: 1px solid var(--border-color);
+    }
+
+    .ap-header-inner {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      height: 70px;
+      gap: 16px;
+    }
+
+    .ap-logo {
+      display: flex;
+      align-items: baseline;
+      gap: 8px;
+      text-decoration: none;
+      color: var(--text-main);
+      cursor: pointer;
+    }
+
+    .ap-logo-surname {
+      font-weight: 800;
+      font-size: 16px;
+      letter-spacing: -0.02em;
+    }
+
+    .ap-logo-name {
+      font-size: 11px;
+      letter-spacing: 0.18em;
+      text-transform: uppercase;
+      color: var(--accent-bright);
+      font-weight: 600;
+    }
+
+    .ap-nav {
+      display: flex;
+      align-items: center;
+      gap: 28px;
+    }
+
+    .ap-nav-link {
+      background: none;
+      border: none;
+      padding: 6px 0;
+      font-family: inherit;
+      font-size: 14px;
+      font-weight: 500;
+      color: var(--text-secondary);
+      cursor: pointer;
+      transition: color 0.2s ease;
+      position: relative;
+    }
+
+    .ap-nav-link:hover,
+    .ap-nav-link.active {
+      color: var(--accent-bright);
+      font-weight: 600;
+    }
+
+    .ap-nav-link.active::after {
+      content: '';
+      position: absolute;
+      left: 0;
+      right: 0;
+      bottom: -2px;
+      height: 2px;
+      border-radius: 2px;
+      background: var(--accent);
+    }
+
+    .ap-theme-btn {
+      width: 36px;
+      height: 36px;
+      border-radius: 10px;
+      border: 1px solid var(--border-color);
+      background: var(--bg-card);
+      color: var(--text-main);
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      cursor: pointer;
+      box-shadow: var(--card-shadow);
+      transition: border-color 0.2s ease, transform 0.15s ease;
+    }
+
+    .ap-theme-btn:hover {
+      border-color: var(--border-hover);
+      transform: translateY(-1px);
+    }
+
+    /* Переключение вкладок */
+    .ap-tab-view {
+      display: none;
+      animation: apFadeIn 0.3s ease;
+    }
+
+    .ap-tab-view.active {
+      display: block;
+    }
+
+    @keyframes apFadeIn {
+      from { opacity: 0; transform: translateY(8px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+
+    /* Общие элементы */
+    .ap-eyebrow {
+      font-size: 11px;
+      font-weight: 600;
+      letter-spacing: 0.18em;
+      text-transform: uppercase;
+      color: var(--text-muted);
+      margin-bottom: 10px;
+    }
+
+    .ap-eyebrow-accent {
+      color: var(--accent-bright);
+    }
+
+    .ap-section {
+      padding: 64px 0;
+      border-bottom: 1px solid var(--border-color);
+    }
+
+    .ap-section:last-of-type {
+      border-bottom: none;
+    }
+
+    .ap-h2 {
+      font-size: clamp(28px, 4vw, 40px);
+      font-weight: 800;
+      letter-spacing: -0.03em;
+      line-height: 1.15;
+      margin: 0 0 20px;
+    }
+
+    .ap-card {
+      background: var(--bg-card);
+      border: 1px solid var(--border-color);
+      border-radius: 22px;
+      padding: 28px;
+      box-shadow: var(--card-shadow);
+      transition: border-color 0.25s ease, box-shadow 0.25s ease;
+    }
+
+    .ap-card:hover {
+      border-color: var(--border-hover);
+    }
+
+    /* Главный экран (Hero 3 колонки) */
+    .ap-hero {
+      padding: 48px 0 64px;
+      border-bottom: 1px solid var(--border-color);
+    }
+
+    .ap-hero-grid {
+      display: grid;
+      grid-template-columns: 270px 1.15fr 1fr;
+      gap: 24px;
+      align-items: stretch;
+    }
+
+    /* Колонка 1: Личные навыки */
+    .ap-skills-head {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      margin-bottom: 18px;
+    }
+
+    .ap-skill-row {
+      padding: 13px 0;
+      border-bottom: 1px solid var(--border-color);
+    }
+
+    .ap-skill-row:last-child {
+      border-bottom: none;
+      padding-bottom: 0;
+    }
+
+    .ap-skill-name {
+      font-size: 13.5px;
+      font-weight: 500;
+      margin-bottom: 8px;
+      color: var(--text-main);
+    }
+
+    .ap-dots-wrap {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+    }
+
+    .ap-dots {
+      display: flex;
+      gap: 6px;
+    }
+
+    .ap-dot {
+      width: 7px;
+      height: 7px;
+      border-radius: 50%;
+      background: var(--dot-inactive);
+    }
+
+    .ap-dot.filled {
+      background: var(--accent);
+      box-shadow: 0 0 8px var(--accent-glow);
+    }
+
+    .ap-score {
+      font-size: 12px;
+      color: var(--text-muted);
+      font-variant-numeric: tabular-nums;
+    }
+
+    /* Колонка 2: Профиль */
+    .ap-hero-title {
+      font-size: clamp(30px, 3.2vw, 38px);
+      font-weight: 800;
+      line-height: 1.12;
+      letter-spacing: -0.03em;
+      margin: 0 0 24px;
+    }
+
+    .ap-hero-title span {
+      display: block;
+      color: var(--accent);
+    }
+
+    .ap-profile-block {
+      padding: 15px 0;
+      border-top: 1px solid var(--border-color);
+    }
+
+    .ap-profile-label {
+      font-size: 10px;
+      font-weight: 600;
+      letter-spacing: 0.16em;
+      text-transform: uppercase;
+      color: var(--text-muted);
+      margin-bottom: 6px;
+    }
+
+    .ap-profile-val {
+      font-size: 14.5px;
+      font-weight: 600;
+      color: var(--text-main);
+    }
+
+    .ap-profile-sub {
+      font-size: 13px;
+      color: var(--text-secondary);
+      margin-top: 3px;
+    }
+
+    /* Колонка 3: Фото + био */
+    .ap-hero-right {
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      gap: 22px;
+    }
+
+    .ap-photo-box {
+      width: 100%;
+      aspect-ratio: 4 / 3;
+      border-radius: 22px;
+      border: 1.5px dashed var(--border-hover);
+      background: linear-gradient(145deg, #e3f7f1 0%, #ffffff 100%);
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      text-align: center;
+      padding: 20px;
+      overflow: hidden;
+      position: relative;
+      box-shadow: var(--card-shadow);
+    }
+
+    .amelina-portfolio.dark-theme .ap-photo-box {
+      background: linear-gradient(145deg, rgba(16, 185, 129, 0.15), #0e1c19);
+    }
+
+    .ap-photo-box img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      border-radius: 20px;
+      display: block;
+    }
+
+    .ap-photo-placeholder-icon {
+      width: 46px;
+      height: 46px;
+      border-radius: 14px;
+      background: var(--accent-soft);
+      color: var(--accent-bright);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      margin-bottom: 10px;
+    }
+
+    .ap-photo-placeholder-title {
+      font-size: 13.5px;
+      font-weight: 600;
+      color: var(--text-main);
+    }
+
+    .ap-photo-placeholder-hint {
+      font-size: 11.5px;
+      color: var(--text-muted);
+      margin-top: 4px;
+    }
+
+    .ap-hero-bio {
+      font-size: 14.5px;
+      color: var(--text-secondary);
+      margin: 0;
+    }
+
+    .ap-btn-group {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 12px;
+    }
+
+    .ap-btn-primary {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      padding: 13px 24px;
+      border-radius: 999px;
+      border: none;
+      background: var(--accent);
+      color: #ffffff;
+      font-family: inherit;
+      font-size: 14px;
+      font-weight: 600;
+      cursor: pointer;
+      box-shadow: 0 8px 24px var(--accent-glow);
+      transition: transform 0.18s ease, background 0.2s ease, box-shadow 0.2s ease;
+    }
+
+    .ap-btn-primary:hover {
+      background: var(--accent-bright);
+      transform: translateY(-1px);
+      box-shadow: 0 12px 30px var(--accent-glow);
+    }
+
+    .ap-btn-secondary {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      padding: 13px 24px;
+      border-radius: 999px;
+      border: 1px solid var(--border-color);
+      background: var(--bg-card);
+      color: var(--text-main);
+      font-family: inherit;
+      font-size: 14px;
+      font-weight: 500;
+      cursor: pointer;
+      box-shadow: var(--card-shadow);
+      transition: border-color 0.2s ease, background 0.2s ease;
+    }
+
+    .ap-btn-secondary:hover {
+      border-color: var(--border-hover);
+      background: var(--bg-card-hover);
+    }
+
+    /* Секция О себе */
+    .ap-about-grid {
+      display: grid;
+      grid-template-columns: 1.15fr 0.85fr;
+      gap: 44px;
+      align-items: start;
+    }
+
+    .ap-about-text p {
+      font-size: 15px;
+      color: var(--text-secondary);
+      margin: 0 0 16px;
+    }
+
+    .ap-mini-cards {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 14px;
+      margin-top: 28px;
+    }
+
+    .ap-mini-card {
+      background: var(--bg-card);
+      border: 1px solid var(--border-color);
+      border-radius: 16px;
+      padding: 18px 20px;
+      box-shadow: var(--card-shadow);
+    }
+
+    .ap-mini-card-val {
+      font-size: 14px;
+      font-weight: 600;
+      color: var(--text-main);
+    }
+
+    .ap-visual-card {
+      width: 100%;
+      aspect-ratio: 16 / 10;
+      border-radius: 20px;
+      border: 1px solid var(--border-hover);
+      background: linear-gradient(135deg, #dff6ef 0%, #ffffff 100%);
+      display: flex;
+      flex-direction: column;
+      justify-content: flex-end;
+      padding: 22px;
+      margin-bottom: 24px;
+      position: relative;
+      overflow: hidden;
+      box-shadow: var(--card-shadow);
+    }
+
+    .amelina-portfolio.dark-theme .ap-visual-card {
+      background: linear-gradient(135deg, #102a24 0%, #0b1714 100%);
+    }
+
+    .ap-visual-card::before {
+      content: '';
+      position: absolute;
+      inset: 0;
+      background-image:
+        linear-gradient(to right, rgba(16, 163, 127, 0.12) 1px, transparent 1px),
+        linear-gradient(to bottom, rgba(16, 163, 127, 0.12) 1px, transparent 1px);
+      background-size: 24px 24px;
+    }
+
+    .ap-visual-badge {
+      position: relative;
+      z-index: 1;
+      display: inline-block;
+      width: fit-content;
+      padding: 6px 12px;
+      border-radius: 8px;
+      background: var(--accent-soft);
+      border: 1px solid var(--border-hover);
+      color: var(--accent-bright);
+      font-size: 12px;
+      font-weight: 600;
+      margin-bottom: 8px;
+    }
+
+    .ap-visual-caption {
+      position: relative;
+      z-index: 1;
+      font-size: 14.5px;
+      font-weight: 700;
+      color: var(--text-main);
+    }
+
+    .ap-discipline-list {
+      list-style: none;
+      padding: 0;
+      margin: 0;
+    }
+
+    .ap-discipline-list li {
+      padding: 12px 0;
+      border-bottom: 1px solid var(--border-color);
+      font-size: 14px;
+      color: var(--text-main);
+      display: flex;
+      align-items: center;
+      gap: 10px;
+    }
+
+    .ap-discipline-list li::before {
+      content: '';
+      width: 6px;
+      height: 6px;
+      border-radius: 50%;
+      background: var(--accent);
+      flex-shrink: 0;
+    }
+
+    /* Карточки достижений / работ */
+    .ap-section-head {
+      display: flex;
+      justify-content: space-between;
+      align-items: flex-end;
+      gap: 16px;
+      margin-bottom: 28px;
+    }
+
+    .ap-link-arrow {
+      background: none;
+      border: none;
+      color: var(--accent-bright);
+      font-family: inherit;
+      font-size: 14px;
+      font-weight: 600;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+    }
+
+    .ap-work-stack {
+      display: flex;
+      flex-direction: column;
+      gap: 18px;
+    }
+
+    .ap-work-card {
+      background: var(--bg-card);
+      border: 1px solid var(--border-color);
+      border-radius: 22px;
+      padding: 28px 32px;
+      display: grid;
+      grid-template-columns: 44px 1fr 32px;
+      gap: 20px;
+      align-items: start;
+      box-shadow: var(--card-shadow);
+      transition: border-color 0.25s ease, transform 0.2s ease;
+    }
+
+    .ap-work-card:hover {
+      border-color: var(--border-hover);
+      transform: translateY(-2px);
+    }
+
+    .ap-work-num {
+      font-size: 13px;
+      font-weight: 600;
+      color: var(--text-muted);
+      padding-top: 2px;
+    }
+
+    .ap-work-title {
+      font-size: 20px;
+      font-weight: 700;
+      margin: 4px 0 10px;
+      letter-spacing: -0.02em;
+    }
+
+    .ap-work-desc {
+      font-size: 14.5px;
+      color: var(--text-secondary);
+      margin: 0 0 18px;
+      max-width: 720px;
+    }
+
+    .ap-tags {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+    }
+
+    .ap-tag {
+      font-size: 12px;
+      font-weight: 500;
+      color: var(--accent-bright);
+      padding: 5px 12px;
+      border-radius: 999px;
+      border: 1px solid rgba(16, 163, 127, 0.2);
+      background: var(--accent-soft);
+    }
+
+    .ap-work-arrow {
+      color: var(--accent);
+      font-size: 18px;
+      text-align: right;
+    }
+
+    /* Навыки (3 колонки + шкала владения) */
+    .ap-skills-3col {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 28px;
+      margin-top: 32px;
+      margin-bottom: 36px;
+    }
+
+    .ap-skill-col-head {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      padding-top: 18px;
+      border-top: 1px solid var(--border-color);
+      margin-bottom: 16px;
+    }
+
+    .ap-skill-icon {
+      width: 36px;
+      height: 36px;
+      border-radius: 10px;
+      background: var(--accent-soft);
+      border: 1px solid rgba(16, 163, 127, 0.25);
+      color: var(--accent-bright);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      flex-shrink: 0;
+    }
+
+    .ap-skill-col-title {
+      font-size: 16px;
+      font-weight: 700;
+      margin: 0;
+    }
+
+    .ap-bullet-list {
+      list-style: none;
+      padding: 0;
+      margin: 0;
+    }
+
+    .ap-bullet-list li {
+      position: relative;
+      padding-left: 16px;
+      font-size: 14px;
+      color: var(--text-secondary);
+      margin-bottom: 10px;
+    }
+
+    .ap-bullet-list li::before {
+      content: '';
+      position: absolute;
+      left: 0;
+      top: 9px;
+      width: 5px;
+      height: 5px;
+      border-radius: 50%;
+      background: var(--accent);
+    }
+
+    .ap-proficiency-row {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding: 18px 0;
+      border-bottom: 1px solid var(--border-color);
+      gap: 16px;
+    }
+
+    .ap-proficiency-row:last-child {
+      border-bottom: none;
+      padding-bottom: 0;
+    }
+
+    .ap-proficiency-name {
+      font-size: 16px;
+      font-weight: 700;
+    }
+
+    .ap-proficiency-right {
+      display: flex;
+      align-items: center;
+      gap: 14px;
+    }
+
+    /* Детальные кейсы (вкладка Достижения и карьера) */
+    .ap-case-card {
+      background: var(--bg-card);
+      border: 1px solid var(--border-color);
+      border-radius: 22px;
+      padding: 32px;
+      margin-bottom: 24px;
+      box-shadow: var(--card-shadow);
+    }
+
+    .ap-case-grid {
+      display: grid;
+      grid-template-columns: 1.25fr 0.95fr;
+      gap: 36px;
+    }
+
+    .ap-case-meta {
+      border-left: 1px solid var(--border-color);
+      padding-left: 28px;
+    }
+
+    .ap-meta-item {
+      margin-bottom: 16px;
+    }
+
+    .ap-meta-val {
+      font-size: 14px;
+      font-weight: 600;
+      color: var(--text-main);
+    }
+
+    /* Контакты */
+    .ap-contact-banner {
+      display: inline-grid;
+      grid-template-columns: 1fr 1fr;
+      background: var(--bg-card);
+      border: 1px solid var(--border-color);
+      border-radius: 18px;
+      overflow: hidden;
+      margin-top: 24px;
+      box-shadow: var(--card-shadow);
+    }
+
+    .ap-contact-cell {
+      padding: 20px 28px;
+    }
+
+    .ap-contact-cell:first-child {
+      border-right: 1px solid var(--border-color);
+    }
+
+    .ap-contact-val {
+      font-size: 16px;
+      font-weight: 700;
+      color: var(--text-main);
+      text-decoration: none;
+    }
+
+    .ap-form-grid {
+      display: grid;
+      grid-template-columns: 1fr 1.1fr;
+      gap: 40px;
+      align-items: start;
+    }
+
+    .ap-check-list {
+      list-style: none;
+      padding: 0;
+      margin: 24px 0 0;
+    }
+
+    .ap-check-list li {
+      padding: 14px 0;
+      border-bottom: 1px solid var(--border-color);
+      font-size: 14px;
+      color: var(--text-secondary);
+      display: flex;
+      align-items: center;
+      gap: 12px;
+    }
+
+    .ap-check-icon {
+      color: var(--accent);
+      font-weight: 700;
+    }
+
+    .ap-field {
+      margin-bottom: 18px;
+    }
+
+    .ap-field label {
+      display: block;
+      font-size: 10.5px;
+      font-weight: 600;
+      letter-spacing: 0.15em;
+      text-transform: uppercase;
+      color: var(--text-muted);
+      margin-bottom: 8px;
+    }
+
+    .ap-input,
+    .ap-textarea {
+      width: 100%;
+      padding: 13px 16px;
+      border-radius: 12px;
+      border: 1px solid var(--border-color);
+      background: var(--bg-input);
+      color: var(--text-main);
+      font-family: inherit;
+      font-size: 14px;
+      outline: none;
+      transition: border-color 0.2s ease, background 0.2s ease;
+    }
+
+    .ap-input:focus,
+    .ap-textarea:focus {
+      border-color: var(--accent);
+      background: var(--bg-card);
+    }
+
+    .ap-textarea {
+      min-height: 115px;
+      resize: vertical;
+    }
+
+    .ap-form-note {
+      font-size: 11.5px;
+      color: var(--text-muted);
+      margin-top: 12px;
+    }
+
+    .ap-form-status {
+      display: none;
+      margin-top: 14px;
+      padding: 12px 16px;
+      border-radius: 12px;
+      background: var(--accent-soft);
+      border: 1px solid var(--border-hover);
+      color: var(--accent-bright);
+      font-size: 13.5px;
+      font-weight: 500;
+    }
+
+    /* CTA + Подвал */
+    .ap-cta-row {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 24px;
+      padding: 44px 0;
+    }
+
+    .ap-cta-text {
+      font-size: 17px;
+      color: var(--text-secondary);
+      max-width: 480px;
+      margin: 0;
+    }
+
+    .ap-footer {
+      border-top: 1px solid var(--border-color);
+      background: var(--bg-card);
+      padding: 32px 0 40px;
+    }
+
+    .ap-footer-inner {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 20px;
+    }
+
+    .ap-footer-name {
+      font-size: 15px;
+      font-weight: 700;
+      margin-bottom: 4px;
+    }
+
+    .ap-footer-links {
+      display: flex;
+      gap: 22px;
+      justify-content: flex-end;
+      margin-bottom: 6px;
+    }
+
+    .ap-footer-copy {
+      font-size: 12px;
+      color: var(--text-muted);
+      text-align: right;
+    }
+
+    /* Адаптив */
+    @media (max-width: 980px) {
+      .ap-hero-grid {
+        grid-template-columns: 1fr 1fr;
+      }
+      .ap-hero-skills {
+        grid-column: 1 / -1;
+        order: 3;
+      }
+      .ap-about-grid,
+      .ap-case-grid,
+      .ap-form-grid {
+        grid-template-columns: 1fr;
+      }
+      .ap-case-meta {
+        border-left: none;
+        border-top: 1px solid var(--border-color);
+        padding-left: 0;
+        padding-top: 20px;
+      }
+    }
+
+    @media (max-width: 680px) {
+      .ap-hero-grid {
+        grid-template-columns: 1fr;
+      }
+      .ap-skills-3col,
+      .ap-mini-cards,
+      .ap-contact-banner {
+        grid-template-columns: 1fr;
+      }
+      .ap-contact-cell:first-child {
+        border-right: none;
+        border-bottom: 1px solid var(--border-color);
+      }
+      .ap-work-card {
+        grid-template-columns: 1fr;
+        padding: 22px;
+      }
+      .ap-work-arrow {
+        display: none;
+      }
+      .ap-cta-row {
+        flex-direction: column;
+        align-items: flex-start;
+      }
+      .ap-nav {
+        gap: 16px;
+      }
+      .ap-nav-link {
+        font-size: 13px;
+      }
+    }
+  </style>
+</head>
+<body>
+
+<div class="amelina-portfolio" id="portfolioRoot">
+  <!-- ШАПКА -->
+  <header class="ap-header">
+    <div class="ap-container ap-header-inner">
+      <div class="ap-logo" onclick="switchTab('home')">
+        <span class="ap-logo-surname">Гатауллина</span>
+        <span class="ap-logo-name">Амелина</span>
+      </div>
+
+      <nav class="ap-nav" aria-label="Основная навигация">
+        <button class="ap-nav-link active" data-tab="home" onclick="switchTab('home')">Главная</button>
+        <button class="ap-nav-link" data-tab="works" onclick="switchTab('works')">Достижения и карьера</button>
+        <button class="ap-nav-link" data-tab="contacts" onclick="switchTab('contacts')">Контакты</button>
+        <button class="ap-theme-btn" id="themeToggle" title="Переключить тему" aria-label="Переключить тему">
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+            <path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"></path>
+          </svg>
+        </button>
+      </nav>
+    </div>
+  </header>
+
+  <!-- ==================== ВКЛАДКА 1: ГЛАВНАЯ И РЕЗЮМЕ ==================== -->
+  <main id="tab-home" class="ap-tab-view active">
+    <!-- Главный экран (3 колонки) -->
+    <section class="ap-hero">
+      <div class="ap-container ap-hero-grid">
+        <!-- Левая колонка: Личные навыки -->
+        <aside class="ap-card ap-hero-skills">
+          <div class="ap-skills-head">
+            <span class="ap-eyebrow" style="margin:0;">Личные навыки</span>
+            <span class="ap-eyebrow" style="margin:0;">из 5</span>
+          </div>
+
+          <div class="ap-skill-row">
+            <div class="ap-skill-name">Ответственность и пунктуальность</div>
+            <div class="ap-dots-wrap">
+              <div class="ap-dots">
+                <span class="ap-dot filled"></span><span class="ap-dot filled"></span><span class="ap-dot filled"></span><span class="ap-dot filled"></span><span class="ap-dot filled"></span>
+              </div>
+              <span class="ap-score">5/5</span>
+            </div>
+          </div>
+
+          <div class="ap-skill-row">
+            <div class="ap-skill-name">Внимательность к чертежам</div>
+            <div class="ap-dots-wrap">
+              <div class="ap-dots">
+                <span class="ap-dot filled"></span><span class="ap-dot filled"></span><span class="ap-dot filled"></span><span class="ap-dot filled"></span><span class="ap-dot filled"></span>
+              </div>
+              <span class="ap-score">5/5</span>
+            </div>
+          </div>
+
+          <div class="ap-skill-row">
+            <div class="ap-skill-name">Быстрая обучаемость</div>
+            <div class="ap-dots-wrap">
+              <div class="ap-dots">
+                <span class="ap-dot filled"></span><span class="ap-dot filled"></span><span class="ap-dot filled"></span><span class="ap-dot filled"></span><span class="ap-dot filled"></span>
+              </div>
+              <span class="ap-score">5/5</span>
+            </div>
+          </div>
+
+          <div class="ap-skill-row">
+            <div class="ap-skill-name">Работа в команде</div>
+            <div class="ap-dots-wrap">
+              <div class="ap-dots">
+                <span class="ap-dot filled"></span><span class="ap-dot filled"></span><span class="ap-dot filled"></span><span class="ap-dot filled"></span><span class="ap-dot"></span>
+              </div>
+              <span class="ap-score">4/5</span>
+            </div>
+          </div>
+
+          <div class="ap-skill-row">
+            <div class="ap-skill-name">Аналитический склад ума</div>
+            <div class="ap-dots-wrap">
+              <div class="ap-dots">
+                <span class="ap-dot filled"></span><span class="ap-dot filled"></span><span class="ap-dot filled"></span><span class="ap-dot filled"></span><span class="ap-dot"></span>
+              </div>
+              <span class="ap-score">4/5</span>
+            </div>
+          </div>
+
+          <div class="ap-skill-row">
+            <div class="ap-skill-name">Стрессоустойчивость</div>
+            <div class="ap-dots-wrap">
+              <div class="ap-dots">
+                <span class="ap-dot filled"></span><span class="ap-dot filled"></span><span class="ap-dot filled"></span><span class="ap-dot filled"></span><span class="ap-dot"></span>
+              </div>
+              <span class="ap-score">4/5</span>
+            </div>
+          </div>
+        </aside>
+
+        <!-- Центральная колонка: Карточка профиля -->
+        <div class="ap-card">
+          <h1 class="ap-hero-title">
+            Гатауллина
+            <span>Амелина<br>Илфатовна</span>
+          </h1>
+
+          <div class="ap-profile-block">
+            <div class="ap-profile-label">Профиль</div>
+            <div class="ap-profile-sub">Челябинск · 17 лет</div>
+          </div>
+
+          <div class="ap-profile-block">
+            <div class="ap-profile-label">Колледж</div>
+            <div class="ap-profile-val">ЮУрГТК</div>
+            <div class="ap-profile-sub">ГБПОУ «Южно-Уральский государственный технический колледж»</div>
+          </div>
+
+          <div class="ap-profile-block">
+            <div class="ap-profile-label">Статус</div>
+            <div class="ap-profile-val">Студентка 2 курса</div>
+          </div>
+
+          <div class="ap-profile-block">
+            <div class="ap-profile-label">Специальность</div>
+            <div class="ap-profile-val">08.02.01 Строительство и эксплуатация зданий и сооружений</div>
+          </div>
+
+          <div class="ap-profile-block" style="padding-bottom: 0;">
+            <div class="ap-profile-label">Квалификация</div>
+            <div class="ap-profile-val">Специалист по строительству и эксплуатации зданий и сооружений</div>
+          </div>
+        </div>
+
+        <!-- Правая колонка: Фото + вступление -->
+        <div class="ap-hero-right">
+          <!-- Чтобы вставить фото: замени содержимое div.ap-photo-box на <img src="ССЫЛКА_НА_ФОТО" alt="Гатауллина Амелина"> -->
+          <div class="ap-photo-box">
+            <div class="ap-photo-placeholder-icon">
+              <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                <rect x="3" y="3" width="18" height="18" rx="3"></rect>
+                <circle cx="8.5" cy="8.5" r="1.5"></circle>
+                <polyline points="21 15 16 10 5 21"></polyline>
+              </svg>
+            </div>
+            <div class="ap-photo-placeholder-title">Здесь размести фото Амелины</div>
+            <div class="ap-photo-placeholder-hint">Вставь <img src="..."> в блок .ap-photo-box</div>
+          </div>
+
+          <div>
+            <div class="ap-eyebrow">Портфолио · Студент · ЮУрГТК</div>
+            <p class="ap-hero-bio">
+              Здравствуйте! Меня зовут Амелина. Я студентка второго курса ЮУрГТК. Выбрала специальность «Строительство и эксплуатация зданий и сооружений», потому что считаю эту сферу интересной, динамично развивающейся и важной для современного города. Обладаю аналитическим складом ума и вниманием к деталям. Моя цель — стать высококвалифицированным специалистом, разбирающимся в современных технологиях строительства.
+            </p>
+          </div>
+
+          <div class="ap-btn-group">
+            <button class="ap-btn-primary" onclick="switchTab('works')">
+              Достижения и карьера
+              <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                <line x1="5" y1="12" x2="19" y2="12"></line>
+                <polyline points="12 5 19 12 12 19"></polyline>
+              </svg>
+            </button>
+            <button class="ap-btn-secondary" onclick="switchTab('contacts')">Связаться</button>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Секция: Резюме и обучение -->
+    <section class="ap-section">
+      <div class="ap-container ap-about-grid">
+        <div class="ap-about-text">
+          <div class="ap-eyebrow">Резюме · О себе</div>
+          <h2 class="ap-h2">Точность в чертежах, системность в работе</h2>
+          <p>
+            Я обучаюсь на 2 курсе Южно-Уральского государственного технического колледжа в городе Челябинске по направлению «Строительство и эксплуатация зданий и сооружений». Строительная отрасль привлекает меня возможностью видеть реальный результат инженерной мысли — от первых расчётов и планов на бумаге до готовых, надёжных городских объектов.
+          </p>
+          <p>
+            В рамках образовательной программы я прохожу учебные и производственные практики: знакомлюсь с составом и оформлением проектно-сметной документации, осваиваю базовое черчение в AutoCAD, изучаю строительные конструкции, свойства материалов и действующие нормативы.
+          </p>
+          <p>
+            Моя ближайшая профессиональная цель — получение практического опыта в сфере строительства, участие в проектных и расчётных работах, а также последовательное развитие компетенций под руководством опытных инженеров.
+          </p>
+
+          <div class="ap-mini-cards">
+            <div class="ap-mini-card">
+              <div class="ap-eyebrow">Образование</div>
+              <div class="ap-mini-card-val">ЮУрГТК — Южно-Уральский государственный технический колледж</div>
+            </div>
+            <div class="ap-mini-card">
+              <div class="ap-eyebrow">Квалификация</div>
+              <div class="ap-mini-card-val">Специалист по строительству и эксплуатации зданий и сооружений</div>
+            </div>
+          </div>
+        </div>
+
+        <div>
+          <div class="ap-visual-card">
+            <span class="ap-visual-badge">Код специальности 08.02.01</span>
+            <div class="ap-visual-caption">Основная образовательная программа и профильные модули</div>
+          </div>
+
+          <div class="ap-eyebrow">Ключевые направления подготовки</div>
+          <ul class="ap-discipline-list">
+            <li>Участие в проектировании зданий и сооружений</li>
+            <li>Организация и проведение строительно-монтажных работ</li>
+            <li>Эксплуатация, техническое обслуживание и реконструкция объектов</li>
+            <li>Строительные конструкции и материаловедение</li>
+            <li>Инженерная графика и основы работы в AutoCAD</li>
+            <li>Углублённое изучение профильных дисциплин учебного плана</li>
+          </ul>
+        </div>
+      </div>
+    </section>
+
+    <!-- Секция: Избранные достижения и перспективы -->
+    <section class="ap-section">
+      <div class="ap-container">
+        <div class="ap-section-head">
+          <div>
+            <div class="ap-eyebrow">Портфолио</div>
+            <h2 class="ap-h2" style="margin-bottom:0;">Достижения и развитие</h2>
+          </div>
+          <button class="ap-link-arrow" onclick="switchTab('works')">Подробнее о карьере →</button>
+        </div>
+
+        <div class="ap-work-stack">
+          <div class="ap-work-card" onclick="switchTab('works')" style="cursor:pointer;">
+            <div class="ap-work-num">01</div>
+            <div>
+              <div class="ap-eyebrow ap-eyebrow-accent" style="margin-bottom:4px;">Учебное</div>
+              <h3 class="ap-work-title">Успешное освоение профессиональных модулей (2 курс)</h3>
+              <p class="ap-work-desc">
+                Последовательное изучение профильных дисциплин специальности 08.02.01: работа с архитектурно-строительными чертежами, расчётными заданиями и нормативной базой.
+              </p>
+              <div class="ap-tags">
+                <span class="ap-tag">Строительные конструкции</span>
+                <span class="ap-tag">Чтение чертежей</span>
+                <span class="ap-tag">Профильные модули</span>
+              </div>
+            </div>
+            <div class="ap-work-arrow">↗</div>
+          </div>
+
+          <div class="ap-work-card" onclick="switchTab('works')" style="cursor:pointer;">
+            <div class="ap-work-num">02</div>
+            <div>
+              <div class="ap-eyebrow ap-eyebrow-accent" style="margin-bottom:4px;">Практика</div>
+              <h3 class="ap-work-title">Учебные и производственные практики ЮУрГТК</h3>
+              <p class="ap-work-desc">
+                Ознакомление с проектной документацией, освоение базового черчения в системе AutoCAD и знакомство с принципами составления сметной документации.
+              </p>
+              <div class="ap-tags">
+                <span class="ap-tag">AutoCAD</span>
+                <span class="ap-tag">Проектная документация</span>
+                <span class="ap-tag">Основы смет</span>
+              </div>
+            </div>
+            <div class="ap-work-arrow">↗</div>
+          </div>
+
+          <div class="ap-work-card" onclick="switchTab('works')" style="cursor:pointer;">
+            <div class="ap-work-num">03</div>
+            <div>
+              <div class="ap-eyebrow ap-eyebrow-accent" style="margin-bottom:4px;">Карьера</div>
+              <h3 class="ap-work-title">Проектирование и контроль качества строительства</h3>
+              <p class="ap-work-desc">
+                Нацеленность на работу в строительных организациях Челябинска: участие в разработке проектных решений, курсовом проектировании и контроле качества работ на объектах.
+              </p>
+              <div class="ap-tags">
+                <span class="ap-tag">Челябинск</span>
+                <span class="ap-tag">Проектирование</span>
+                <span class="ap-tag">Контроль качества</span>
+              </div>
+            </div>
+            <div class="ap-work-arrow">↗</div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Секция: Профессиональные навыки -->
+    <section class="ap-section">
+      <div class="ap-container">
+        <div class="ap-eyebrow">Навыки</div>
+        <h2 class="ap-h2">Что я умею и чему учусь</h2>
+
+        <div class="ap-skills-3col">
+          <div>
+            <div class="ap-skill-col-head">
+              <div class="ap-skill-icon">
+                <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                  <path d="M2 3h6a4 4 0 0 1 4 4v14a3 3 0 0 0-3-3H2z"></path>
+                  <path d="M22 3h-6a4 4 0 0 0-4 4v14a3 3 0 0 1 3-3h7z"></path>
+                </svg>
+              </div>
+              <h3 class="ap-skill-col-title">Проектирование и чертежи</h3>
+            </div>
+            <ul class="ap-bullet-list">
+              <li>Умение читать архитектурно-строительные чертежи</li>
+              <li>Базовые навыки черчения в программе AutoCAD</li>
+              <li>Ознакомление с проектной и сметной документацией</li>
+              <li>Внимательность при проверке узлов и размеров</li>
+            </ul>
+          </div>
+
+          <div>
+            <div class="ap-skill-col-head">
+              <div class="ap-skill-icon">
+                <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                  <polygon points="12 2 2 7 12 12 22 7 12 2"></polygon>
+                  <polyline points="2 17 12 22 22 17"></polyline>
+                  <polyline points="2 12 12 17 22 12"></polyline>
+                </svg>
+              </div>
+              <h3 class="ap-skill-col-title">Строительная база</h3>
+            </div>
+            <ul class="ap-bullet-list">
+              <li>Знание основ строительных конструкций и материалов</li>
+              <li>Понимание этапов возведения и эксплуатации зданий</li>
+              <li>Освоение курсового проектирования по специальности</li>
+              <li>Изучение программ для расчёта строительных смет</li>
+            </ul>
+          </div>
+
+          <div>
+            <div class="ap-skill-col-head">
+              <div class="ap-skill-icon">
+                <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                  <rect x="2" y="3" width="20" height="14" rx="2" ry="2"></rect>
+                  <line x1="8" y1="21" x2="16" y2="21"></line>
+                  <line x1="12" y1="17" x2="12" y2="21"></line>
+                </svg>
+              </div>
+              <h3 class="ap-skill-col-title">Цифровые инструменты и софт</h3>
+            </div>
+            <ul class="ap-bullet-list">
+              <li>Уверенная работа с MS Word, Excel, PowerPoint</li>
+              <li>Подготовка технической документации и отчётов</li>
+              <li>Систематизация данных и расчётных таблиц</li>
+              <li>Ответственность, пунктуальность и работа в команде</li>
+            </ul>
+          </div>
+        </div>
+
+        <div class="ap-card">
+          <div class="ap-skills-head" style="margin-bottom:8px;">
+            <span class="ap-eyebrow" style="margin:0;">Профессиональные инструменты</span>
+            <span class="ap-eyebrow" style="margin:0;">Уровень владения</span>
+          </div>
+
+          <div class="ap-proficiency-row">
+            <div class="ap-proficiency-name">Чтение архитектурно-строительных чертежей</div>
+            <div class="ap-proficiency-right">
+              <div class="ap-dots">
+                <span class="ap-dot filled"></span><span class="ap-dot filled"></span><span class="ap-dot filled"></span><span class="ap-dot filled"></span><span class="ap-dot"></span>
+              </div>
+              <span class="ap-score">4/5</span>
+            </div>
+          </div>
+
+          <div class="ap-proficiency-row">
+            <div class="ap-proficiency-name">MS Office (Word, Excel, PowerPoint)</div>
+            <div class="ap-proficiency-right">
+              <div class="ap-dots">
+                <span class="ap-dot filled"></span><span class="ap-dot filled"></span><span class="ap-dot filled"></span><span class="ap-dot filled"></span><span class="ap-dot"></span>
+              </div>
+              <span class="ap-score">4/5</span>
+            </div>
+          </div>
+
+          <div class="ap-proficiency-row">
+            <div class="ap-proficiency-name">AutoCAD (базовое черчение)</div>
+            <div class="ap-proficiency-right">
+              <div class="ap-dots">
+                <span class="ap-dot filled"></span><span class="ap-dot filled"></span><span class="ap-dot filled"></span><span class="ap-dot"></span><span class="ap-dot"></span>
+              </div>
+              <span class="ap-score">3/5</span>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <!-- ==================== ВКЛАДКА 2: ДОСТИЖЕНИЯ И КАРЬЕРА ==================== -->
+  <section id="tab-works" class="ap-tab-view">
+    <div class="ap-section">
+      <div class="ap-container">
+        <div class="ap-eyebrow">Достижения · Обучение · Карьера</div>
+        <h1 class="ap-h2" style="font-size: clamp(32px, 4.5vw, 46px);">Учебный путь и карьерный потенциал</h1>
+        <p class="ap-hero-bio" style="max-width: 680px; margin-bottom: 40px;">
+          Подробная информация об освоении образовательной программы 08.02.01, практической подготовке в ЮУрГТК и планах профессионального роста в строительной отрасли Челябинска.
+        </p>
+
+        <!-- Карточка 01: Достижения -->
+        <article class="ap-case-card">
+          <div class="ap-case-grid">
+            <div>
+              <div class="ap-eyebrow ap-eyebrow-accent">01 · Учебные и внеучебные достижения</div>
+              <h2 class="ap-work-title" style="font-size: 24px;">Успешное освоение профессиональных модулей (2 курс)</h2>
+              <p class="ap-work-desc">
+                Системное изучение профильных дисциплин в рамках учебного плана ЮУрГТК. Формирование прочной теоретической и практической базы по строительным конструкциям, материалам, инженерной графике и основам эксплуатации зданий и сооружений.
+              </p>
+              <div class="ap-tags">
+                <span class="ap-tag">ЮУрГТК</span>
+                <span class="ap-tag">08.02.01</span>
+                <span class="ap-tag">Профессиональные модули</span>
+                <span class="ap-tag">Углублённое изучение</span>
+              </div>
+            </div>
+
+            <div class="ap-case-meta">
+              <div class="ap-meta-item">
+                <div class="ap-profile-label">Курс обучения</div>
+                <div class="ap-meta-val">2 курс (очная форма)</div>
+              </div>
+              <div class="ap-meta-item">
+                <div class="ap-profile-label">Образовательная программа</div>
+                <div class="ap-meta-val">Строительство и эксплуатация зданий и сооружений</div>
+              </div>
+              <div class="ap-meta-item" style="margin-bottom:0;">
+                <div class="ap-profile-label">Ключевые результаты</div>
+                <ul class="ap-bullet-list" style="margin-top:8px;">
+                  <li>Успешное выполнение практических и графических работ</li>
+                  <li>Освоение принципов чтения строительных чертежей</li>
+                  <li>Углублённая подготовка по профильным дисциплинам</li>
+                </ul>
+              </div>
+            </div>
+          </div>
+        </article>
+
+        <!-- Карточка 02: Практика и обучение -->
+        <article class="ap-case-card">
+          <div class="ap-case-grid">
+            <div>
+              <div class="ap-eyebrow ap-eyebrow-accent">02 · Образование и практика</div>
+              <h2 class="ap-work-title" style="font-size: 24px;">Учебные и производственные практики по специальности</h2>
+              <p class="ap-work-desc">
+                Практическое погружение в профессию техника-строителя: работа с проектной документацией, изучение технологии строительного производства, базовое черчение в AutoCAD и знакомство с программными комплексами для расчёта смет.
+              </p>
+              <div class="ap-tags">
+                <span class="ap-tag">AutoCAD</span>
+                <span class="ap-tag">Проектная документация</span>
+                <span class="ap-tag">Сметное дело</span>
+                <span class="ap-tag">Реконструкция</span>
+              </div>
+            </div>
+
+            <div class="ap-case-meta">
+              <div class="ap-meta-item">
+                <div class="ap-profile-label">Квалификация</div>
+                <div class="ap-meta-val">Специалист по строительству и эксплуатации зданий и сооружений</div>
+              </div>
+              <div class="ap-meta-item" style="margin-bottom:0;">
+                <div class="ap-profile-label">Виды деятельности</div>
+                <ul class="ap-bullet-list" style="margin-top:8px;">
+                  <li>Участие в проектировании зданий и сооружений</li>
+                  <li>Организация и проведение работ по строительству</li>
+                  <li>Эксплуатация и реконструкция строительных объектов</li>
+                </ul>
+              </div>
+            </div>
+          </div>
+        </article>
+
+        <!-- Карточка 03: Карьерный потенциал -->
+        <article class="ap-case-card" style="margin-bottom:0;">
+          <div class="ap-case-grid">
+            <div>
+              <div class="ap-eyebrow ap-eyebrow-accent">03 · Карьерный потенциал</div>
+              <h2 class="ap-work-title" style="font-size: 24px;">Развитие в строительной отрасли Челябинска</h2>
+              <p class="ap-work-desc">
+                Я нацелена на развитие в строительной отрасли. В процессе обучения я осваиваю виды профессиональной деятельности, прохожу практики, изучаю курсовое проектирование. Готова применять полученные навыки на реальных объектах. В будущем планирую работать в строительных организациях Челябинска, заниматься проектированием или контролем качества строительных работ.
+              </p>
+              <div class="ap-tags">
+                <span class="ap-tag">Проектирование</span>
+                <span class="ap-tag">Контроль качества работ</span>
+                <span class="ap-tag">Строительные компании Челябинска</span>
+              </div>
+            </div>
+
+            <div class="ap-case-meta">
+              <div class="ap-meta-item">
+                <div class="ap-profile-label">Желаемые направления</div>
+                <div class="ap-meta-val">Проектный отдел / Инженерный контроль качества</div>
+              </div>
+              <div class="ap-meta-item">
+                <div class="ap-profile-label">Формат сотрудничества</div>
+                <div class="ap-meta-val">Производственная практика, стажировка, участие в проектах</div>
+              </div>
+              <div class="ap-meta-item" style="margin-bottom:0;">
+                <div class="ap-profile-label">Город</div>
+                <div class="ap-meta-val">Челябинск</div>
+              </div>
+            </div>
+          </div>
+        </article>
+      </div>
+    </div>
+  </section>
+
+  <!-- ==================== ВКЛАДКА 3: КОНТАКТЫ ==================== -->
+  <section id="tab-contacts" class="ap-tab-view">
+    <div class="ap-section">
+      <div class="ap-container">
+        <div class="ap-eyebrow">Контакты</div>
+        <h1 class="ap-h2" style="font-size: clamp(32px, 4.5vw, 46px);">Напишите мне</h1>
+        <p class="ap-hero-bio" style="max-width: 620px;">
+          Открыта к предложениям по производственной практике, стажировкам, учебным и проектным работам в сфере строительства. Свяжитесь по телефону или оставьте сообщение в форме ниже.
+        </p>
+
+        <div class="ap-contact-banner">
+          <div class="ap-contact-cell">
+            <div class="ap-profile-label">Телефон</div>
+            <a href="tel:+79995892837" class="ap-contact-val">8-999-589-28-37</a>
+          </div>
+          <div class="ap-contact-cell">
+            <div class="ap-profile-label">Город и колледж</div>
+            <div class="ap-contact-val">Челябинск · ЮУрГТК</div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <div class="ap-section">
+      <div class="ap-container ap-form-grid">
+        <div>
+          <h2 class="ap-h2" style="font-size: 28px;">Форма для связи</h2>
+          <p class="ap-hero-bio">
+            Оставьте ваши контакты и коротко опишите предложение — я отвечу в ближайшее время.
+          </p>
+
+          <ul class="ap-check-list">
+            <li><span class="ap-check-icon">✓</span> Предложения по практике и стажировке</li>
+            <li><span class="ap-check-icon">✓</span> Участие в студенческих и проектных работах</li>
+            <li><span class="ap-check-icon">✓</span> Вопросы по учебному портфолио ЮУрГТК</li>
+          </ul>
+        </div>
+
+        <form class="ap-card" id="contactForm" onsubmit="handleFormSubmit(event)">
+          <div class="ap-field">
+            <label for="senderName">Имя</label>
+            <input class="ap-input" id="senderName" type="text" placeholder="Как к вам обращаться" required />
+          </div>
+
+          <div class="ap-field">
+            <label for="senderContact">Телефон или E-mail</label>
+            <input class="ap-input" id="senderContact" type="text" placeholder="+7 (___) ___-__-__ или you@example.ru" required />
+          </div>
+
+          <div class="ap-field">
+            <label for="senderMsg">Сообщение</label>
+            <textarea class="ap-textarea" id="senderMsg" placeholder="Коротко о задаче или предложении" required></textarea>
+          </div>
+
+          <button type="submit" class="ap-btn-primary" style="width: 100%; justify-content: center;">
+            Отправить
+            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+              <line x1="5" y1="12" x2="19" y2="12"></line>
+              <polyline points="12 5 19 12 12 19"></polyline>
+            </svg>
+          </button>
+
+          <div class="ap-form-status" id="formStatus">
+            Спасибо! Сообщение подготовлено. Для оперативной связи можно также позвонить по номеру 8-999-589-28-37.
+          </div>
+
+          <p class="ap-form-note">
+            Нажимая «Отправить», вы соглашаетесь на обработку указанных данных для обратной связи.
+          </p>
+        </form>
+      </div>
+    </div>
+  </section>
+
+  <!-- CTA перед подвалом -->
+  <div class="ap-container">
+    <div class="ap-cta-row">
+      <p class="ap-cta-text">
+        Хотите узнать больше о моём обучении в ЮУрГТК или предложить прохождение практики?
+      </p>
+      <button class="ap-btn-primary" onclick="switchTab('contacts')">
+        Связаться
+        <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+          <line x1="5" y1="12" x2="19" y2="12"></line>
+          <polyline points="12 5 19 12 12 19"></polyline>
+        </svg>
+      </button>
+    </div>
+  </div>
+
+  <!-- ПОДВАЛ -->
+  <footer class="ap-footer">
+    <div class="ap-container ap-footer-inner">
+      <div>
+        <div class="ap-footer-name">Гатауллина Амелина Илфатовна</div>
+        <div class="ap-eyebrow" style="margin:0;">ЮУрГТК · Портфолио студента · 08.02.01</div>
+      </div>
+
+      <div>
+        <div class="ap-footer-links">
+          <button class="ap-nav-link" onclick="switchTab('home')">Главная</button>
+          <button class="ap-nav-link" onclick="switchTab('works')">Достижения и карьера</button>
+          <button class="ap-nav-link" onclick="switchTab('contacts')">Контакты</button>
+        </div>
+        <div class="ap-footer-copy">© 2026 Гатауллина Амелина</div>
+      </div>
+    </div>
+  </footer>
+</div>
+
+<script>
+  function switchTab(tabId) {
+    const views = document.querySelectorAll('.ap-tab-view');
+    const links = document.querySelectorAll('.ap-nav-link[data-tab]');
+
+    views.forEach(view => view.classList.remove('active'));
+    links.forEach(link => {
+      link.classList.toggle('active', link.getAttribute('data-tab') === tabId);
+    });
+
+    const target = document.getElementById('tab-' + tabId);
+    if (target) {
+      target.classList.add('active');
+      window.scrollTo({ top: 0, behavior: 'smooth' });
+    }
+  }
+
+  document.getElementById('themeToggle').addEventListener('click', function () {
+    const root = document.getElementById('portfolioRoot');
+    root.classList.toggle('dark-theme');
+  });
+
+  function handleFormSubmit(e) {
+    e.preventDefault();
+    const status = document.getElementById('formStatus');
+    status.style.display = 'block';
+    e.target.reset();
+  }
+</script>
+
+</body>
+</html>
