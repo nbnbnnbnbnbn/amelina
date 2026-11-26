@@ -935,6 +935,101 @@
       text-align: right;
     }
 
+    /* --- СТИЛИ ДЛЯ ОБРАЗОВАНИЯ --- */
+    .ap-edu-card {
+      background: var(--bg-card);
+      border: 1px solid var(--border-color);
+      border-radius: 22px;
+      padding: 28px 32px;
+      margin-bottom: 24px;
+      box-shadow: var(--card-shadow);
+      position: relative;
+    }
+
+    .ap-edu-header {
+      display: flex;
+      justify-content: space-between;
+      align-items: flex-start;
+      margin-bottom: 12px;
+    }
+
+    .ap-edu-date {
+      font-size: 13px;
+      font-weight: 600;
+      color: var(--text-muted);
+      letter-spacing: 0.05em;
+    }
+
+    .ap-status-badge {
+      font-size: 11px;
+      font-weight: 600;
+      padding: 4px 10px;
+      border-radius: 99px;
+      text-transform: uppercase;
+      letter-spacing: 0.05em;
+    }
+    
+    .ap-status-badge.completed {
+      background: rgba(16, 163, 127, 0.1);
+      color: var(--accent-bright);
+      border: 1px solid rgba(16, 163, 127, 0.2);
+    }
+
+    .ap-status-badge.current {
+      background: #e0f2fe;
+      color: #0284c7;
+      border: 1px solid #bae6fd;
+    }
+
+    .amelina-portfolio.dark-theme .ap-status-badge.current {
+      background: rgba(2, 132, 199, 0.2);
+      color: #7dd3fc;
+      border-color: rgba(2, 132, 199, 0.4);
+    }
+
+    .ap-edu-title {
+      font-size: 20px;
+      font-weight: 700;
+      margin: 0 0 6px;
+      color: var(--text-main);
+    }
+
+    .ap-edu-subtitle {
+      font-size: 15px;
+      color: var(--text-secondary);
+      margin: 0;
+    }
+
+    /* Новые стили для деталей колледжа */
+    .ap-edu-details {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 20px;
+      margin-top: 24px;
+      padding-top: 20px;
+      border-top: 1px solid var(--border-color);
+    }
+
+    .ap-edu-detail-item {
+      display: flex;
+      flex-direction: column;
+      gap: 4px;
+    }
+
+    .ap-edu-detail-label {
+      font-size: 10px;
+      font-weight: 600;
+      letter-spacing: 0.15em;
+      text-transform: uppercase;
+      color: var(--text-muted);
+    }
+
+    .ap-edu-detail-val {
+      font-size: 14px;
+      font-weight: 600;
+      color: var(--text-main);
+    }
+
     /* Адаптив */
     @media (max-width: 980px) {
       .ap-hero-grid {
@@ -954,6 +1049,10 @@
         border-top: 1px solid var(--border-color);
         padding-left: 0;
         padding-top: 20px;
+      }
+      .ap-edu-details {
+        grid-template-columns: 1fr;
+        gap: 12px;
       }
     }
 
@@ -987,6 +1086,10 @@
       .ap-nav-link {
         font-size: 13px;
       }
+      .ap-edu-header {
+        flex-direction: column;
+        gap: 8px;
+      }
     }
   </style>
 </head>
@@ -1003,7 +1106,8 @@
 
       <nav class="ap-nav" aria-label="Основная навигация">
         <button class="ap-nav-link active" data-tab="home" onclick="switchTab('home')">Главная</button>
-        <button class="ap-nav-link" data-tab="works" onclick="switchTab('works')">Достижения и карьера</button>
+        <button class="ap-nav-link" data-tab="education" onclick="switchTab('education')">Образование</button>
+        <button class="ap-nav-link" data-tab="works" onclick="switchTab('works')">Достижения</button>
         <button class="ap-nav-link" data-tab="contacts" onclick="switchTab('contacts')">Контакты</button>
         <button class="ap-theme-btn" id="themeToggle" title="Переключить тему" aria-label="Переключить тему">
           <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
@@ -1183,6 +1287,17 @@
               <div class="ap-mini-card-val">Специалист по строительству и эксплуатации зданий и сооружений</div>
             </div>
           </div>
+          
+          <!-- ДОБАВЛЕНО: Краткая история образования на главной -->
+          <div style="margin-top: 24px;">
+             <div class="ap-eyebrow">История обучения</div>
+             <div class="ap-mini-card" style="margin-top: 10px;">
+                <div class="ap-edu-date">2016 — 2025</div>
+                <div class="ap-edu-title" style="font-size: 16px; margin-top: 4px;">МАОУ "ОЦ номер 9 г Челябинска им. Родионова Е. Н."</div>
+                <div class="ap-edu-subtitle" style="font-size: 13px;">Среднее общее образование</div>
+             </div>
+          </div>
+
         </div>
 
         <div>
@@ -1374,7 +1489,57 @@
     </section>
   </main>
 
-  <!-- ==================== ВКЛАДКА 2: ДОСТИЖЕНИЯ И КАРЬЕРА ==================== -->
+  <!-- ==================== ВКЛАДКА 2: ОБРАЗОВАНИЕ (ОБНОВЛЕНО) ==================== -->
+  <section id="tab-education" class="ap-tab-view">
+    <div class="ap-section">
+      <div class="ap-container">
+        <div class="ap-eyebrow">Образование · История</div>
+        <h1 class="ap-h2" style="font-size: clamp(32px, 4.5vw, 46px);">Мой путь в образовании</h1>
+        <p class="ap-hero-bio" style="max-width: 680px; margin-bottom: 40px;">
+          Здесь собрана информация о моем основном и профессиональном образовании. Я постоянно учусь новому и совершенствую свои навыки в выбранной сфере.
+        </p>
+
+        <!-- Карточка 1: Колледж (Текущее) с полными данными -->
+        <article class="ap-edu-card">
+          <div class="ap-edu-header">
+            <div class="ap-edu-date">2025 — 2029</div>
+            <span class="ap-status-badge current">Текущее</span>
+          </div>
+          <h2 class="ap-edu-title">Южно-Уральский государственный технический колледж</h2>
+          <p class="ap-edu-subtitle">Специальность «Строительство и эксплуатация зданий и сооружений»</p>
+          
+          <!-- Блок с деталями обучения -->
+          <div class="ap-edu-details">
+            <div class="ap-edu-detail-item">
+              <span class="ap-edu-detail-label">Срок обучения</span>
+              <span class="ap-edu-detail-val">3 года и 10 месяцев</span>
+            </div>
+            <div class="ap-edu-detail-item">
+              <span class="ap-edu-detail-label">Форма обучения</span>
+              <span class="ap-edu-detail-val">Очная</span>
+            </div>
+            <div class="ap-edu-detail-item">
+              <span class="ap-edu-detail-label">Квалификация</span>
+              <span class="ap-edu-detail-val">Техник</span>
+            </div>
+          </div>
+        </article>
+
+        <!-- Карточка 2: Школа (Завершено) с обновленными данными -->
+        <article class="ap-edu-card">
+          <div class="ap-edu-header">
+            <div class="ap-edu-date">2016 — 2025</div>
+            <span class="ap-status-badge completed">Завершено</span>
+          </div>
+          <h2 class="ap-edu-title">МАОУ "ОЦ номер 9 г Челябинска им. Родионова Е. Н."</h2>
+          <p class="ap-edu-subtitle">Среднее общее образование</p>
+        </article>
+
+      </div>
+    </div>
+  </section>
+
+  <!-- ==================== ВКЛАДКА 3: ДОСТИЖЕНИЯ И КАРЬЕРА ==================== -->
   <section id="tab-works" class="ap-tab-view">
     <div class="ap-section">
       <div class="ap-container">
@@ -1492,7 +1657,7 @@
     </div>
   </section>
 
-  <!-- ==================== ВКЛАДКА 3: КОНТАКТЫ ==================== -->
+  <!-- ==================== ВКЛАДКА 4: КОНТАКТЫ ==================== -->
   <section id="tab-contacts" class="ap-tab-view">
     <div class="ap-section">
       <div class="ap-container">
@@ -1593,7 +1758,8 @@
       <div>
         <div class="ap-footer-links">
           <button class="ap-nav-link" onclick="switchTab('home')">Главная</button>
-          <button class="ap-nav-link" onclick="switchTab('works')">Достижения и карьера</button>
+          <button class="ap-nav-link" onclick="switchTab('education')">Образование</button>
+          <button class="ap-nav-link" onclick="switchTab('works')">Достижения</button>
           <button class="ap-nav-link" onclick="switchTab('contacts')">Контакты</button>
         </div>
         <div class="ap-footer-copy">© 2026 Гатауллина Амелина</div>
