@@ -348,53 +348,19 @@
       width: 100%;
       aspect-ratio: 4 / 3;
       border-radius: 22px;
-      border: 1.5px dashed var(--border-hover);
-      background: linear-gradient(145deg, #e3f7f1 0%, #ffffff 100%);
-      display: flex;
-      flex-direction: column;
-      align-items: center;
-      justify-content: center;
-      text-align: center;
-      padding: 20px;
+      border: 1px solid var(--border-color);
+      background: var(--bg-card);
       overflow: hidden;
       position: relative;
       box-shadow: var(--card-shadow);
-    }
-
-    .amelina-portfolio.dark-theme .ap-photo-box {
-      background: linear-gradient(145deg, rgba(16, 185, 129, 0.15), #0e1c19);
     }
 
     .ap-photo-box img {
       width: 100%;
       height: 100%;
       object-fit: cover;
-      border-radius: 20px;
+      object-position: center 20%;
       display: block;
-    }
-
-    .ap-photo-placeholder-icon {
-      width: 46px;
-      height: 46px;
-      border-radius: 14px;
-      background: var(--accent-soft);
-      color: var(--accent-bright);
-      display: flex;
-      align-items: center;
-      justify-content: center;
-      margin-bottom: 10px;
-    }
-
-    .ap-photo-placeholder-title {
-      font-size: 13.5px;
-      font-weight: 600;
-      color: var(--text-main);
-    }
-
-    .ap-photo-placeholder-hint {
-      font-size: 11.5px;
-      color: var(--text-muted);
-      margin-top: 4px;
     }
 
     .ap-hero-bio {
@@ -565,6 +531,84 @@
       border-radius: 50%;
       background: var(--accent);
       flex-shrink: 0;
+    }
+
+    /* Новые секции: Нумерованные списки дисциплин и объектов */
+    .ap-numbered-block {
+      margin-bottom: 44px;
+    }
+
+    .ap-numbered-block:last-child {
+      margin-bottom: 0;
+    }
+
+    .ap-numbered-header {
+      display: flex;
+      align-items: baseline;
+      justify-content: space-between;
+      gap: 16px;
+      padding-bottom: 16px;
+      border-bottom: 1px solid var(--border-color);
+      margin-bottom: 8px;
+    }
+
+    .ap-numbered-title-wrap {
+      display: flex;
+      align-items: baseline;
+      gap: 14px;
+    }
+
+    .ap-numbered-idx {
+      font-size: 13px;
+      font-weight: 700;
+      color: var(--accent-bright);
+      font-variant-numeric: tabular-nums;
+    }
+
+    .ap-numbered-title {
+      font-size: clamp(20px, 2.6vw, 26px);
+      font-weight: 800;
+      letter-spacing: -0.02em;
+      margin: 0;
+      color: var(--text-main);
+    }
+
+    .ap-numbered-count {
+      font-size: 11px;
+      font-weight: 600;
+      letter-spacing: 0.16em;
+      text-transform: uppercase;
+      color: var(--text-muted);
+      white-space: nowrap;
+    }
+
+    .ap-numbered-grid {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      column-gap: 44px;
+    }
+
+    .ap-numbered-item {
+      display: flex;
+      align-items: baseline;
+      gap: 16px;
+      padding: 16px 0;
+      border-bottom: 1px solid var(--border-color);
+    }
+
+    .ap-item-num {
+      font-size: 12px;
+      font-weight: 600;
+      color: var(--accent);
+      font-variant-numeric: tabular-nums;
+      flex-shrink: 0;
+    }
+
+    .ap-item-text {
+      font-size: 14.5px;
+      font-weight: 500;
+      color: var(--text-main);
+      line-height: 1.45;
     }
 
     /* Карточки достижений / работ */
@@ -1000,7 +1044,7 @@
       margin: 0;
     }
 
-    /* Новые стили для деталей колледжа */
+    /* Детали колледжа */
     .ap-edu-details {
       display: grid;
       grid-template-columns: repeat(3, 1fr);
@@ -1062,8 +1106,13 @@
       }
       .ap-skills-3col,
       .ap-mini-cards,
-      .ap-contact-banner {
+      .ap-contact-banner,
+      .ap-numbered-grid {
         grid-template-columns: 1fr;
+      }
+      .ap-numbered-header {
+        flex-direction: column;
+        gap: 4px;
       }
       .ap-contact-cell:first-child {
         border-right: none;
@@ -1227,17 +1276,8 @@
 
         <!-- Правая колонка: Фото + вступление -->
         <div class="ap-hero-right">
-          <!-- Чтобы вставить фото: замени содержимое div.ap-photo-box на <img src="ССЫЛКА_НА_ФОТО" alt="Гатауллина Амелина"> -->
           <div class="ap-photo-box">
-            <div class="ap-photo-placeholder-icon">
-              <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
-                <rect x="3" y="3" width="18" height="18" rx="3"></rect>
-                <circle cx="8.5" cy="8.5" r="1.5"></circle>
-                <polyline points="21 15 16 10 5 21"></polyline>
-              </svg>
-            </div>
-            <div class="ap-photo-placeholder-title">Здесь размести фото Амелины</div>
-            <div class="ap-photo-placeholder-hint">Вставь <img src="..."> в блок .ap-photo-box</div>
+            <img src="photo_5222069659845207083_y.jpg" alt="Гатауллина Амелина Илфатовна" />
           </div>
 
           <div>
@@ -1288,7 +1328,6 @@
             </div>
           </div>
           
-          <!-- ДОБАВЛЕНО: Краткая история образования на главной -->
           <div style="margin-top: 24px;">
              <div class="ap-eyebrow">История обучения</div>
              <div class="ap-mini-card" style="margin-top: 10px;">
@@ -1297,7 +1336,6 @@
                 <div class="ap-edu-subtitle" style="font-size: 13px;">Среднее общее образование</div>
              </div>
           </div>
-
         </div>
 
         <div>
@@ -1315,6 +1353,107 @@
             <li>Инженерная графика и основы работы в AutoCAD</li>
             <li>Углублённое изучение профильных дисциплин учебного плана</li>
           </ul>
+        </div>
+      </div>
+    </section>
+
+    <!-- НОВАЯ СЕКЦИЯ: Профессиональные дисциплины и объекты деятельности -->
+    <section class="ap-section">
+      <div class="ap-container">
+        <!-- Блок 02: Ключевые профессиональные дисциплины -->
+        <div class="ap-numbered-block">
+          <div class="ap-numbered-header">
+            <div class="ap-numbered-title-wrap">
+              <span class="ap-numbered-idx">02</span>
+              <h2 class="ap-numbered-title">Ключевые профессиональные дисциплины</h2>
+            </div>
+            <span class="ap-numbered-count">10 позиций</span>
+          </div>
+
+          <div class="ap-numbered-grid">
+            <div class="ap-numbered-item">
+              <span class="ap-item-num">01</span>
+              <span class="ap-item-text">Инженерная графика</span>
+            </div>
+            <div class="ap-numbered-item">
+              <span class="ap-item-num">02</span>
+              <span class="ap-item-text">Техническая механика</span>
+            </div>
+            <div class="ap-numbered-item">
+              <span class="ap-item-num">03</span>
+              <span class="ap-item-text">Основы электротехники</span>
+            </div>
+            <div class="ap-numbered-item">
+              <span class="ap-item-num">04</span>
+              <span class="ap-item-text">Основы геодезии</span>
+            </div>
+            <div class="ap-numbered-item">
+              <span class="ap-item-num">05</span>
+              <span class="ap-item-text">Информационные технологии профессиональной деятельности</span>
+            </div>
+            <div class="ap-numbered-item">
+              <span class="ap-item-num">06</span>
+              <span class="ap-item-text">Экономика организации</span>
+            </div>
+            <div class="ap-numbered-item">
+              <span class="ap-item-num">07</span>
+              <span class="ap-item-text">Проектирование зданий и сооружений</span>
+            </div>
+            <div class="ap-numbered-item">
+              <span class="ap-item-num">08</span>
+              <span class="ap-item-text">Проект производства работ</span>
+            </div>
+            <div class="ap-numbered-item">
+              <span class="ap-item-num">09</span>
+              <span class="ap-item-text">Организация технологических процессов</span>
+            </div>
+            <div class="ap-numbered-item">
+              <span class="ap-item-num">10</span>
+              <span class="ap-item-text">Учёт и контроль технологических процессов</span>
+            </div>
+          </div>
+        </div>
+
+        <!-- Блок 03: Объекты профессиональной деятельности -->
+        <div class="ap-numbered-block">
+          <div class="ap-numbered-header">
+            <div class="ap-numbered-title-wrap">
+              <span class="ap-numbered-idx">03</span>
+              <h2 class="ap-numbered-title">Объекты профессиональной деятельности</h2>
+            </div>
+            <span class="ap-numbered-count">7 позиций</span>
+          </div>
+
+          <div class="ap-numbered-grid">
+            <div class="ap-numbered-item">
+              <span class="ap-item-num">01</span>
+              <span class="ap-item-text">Здания и сооружения</span>
+            </div>
+            <div class="ap-numbered-item">
+              <span class="ap-item-num">02</span>
+              <span class="ap-item-text">Строительные конструкции</span>
+            </div>
+            <div class="ap-numbered-item">
+              <span class="ap-item-num">03</span>
+              <span class="ap-item-text">Строительные материалы и изделия</span>
+            </div>
+            <div class="ap-numbered-item">
+              <span class="ap-item-num">04</span>
+              <span class="ap-item-text">Машины и механизмы</span>
+            </div>
+            <div class="ap-numbered-item">
+              <span class="ap-item-num">05</span>
+              <span class="ap-item-text">Нормативная и производственно-техническая документация</span>
+            </div>
+            <div class="ap-numbered-item">
+              <span class="ap-item-num">06</span>
+              <span class="ap-item-text">Технологические процессы</span>
+            </div>
+            <div class="ap-numbered-item">
+              <span class="ap-item-num">07</span>
+              <span class="ap-item-text">Трудовые коллективы</span>
+            </div>
+          </div>
         </div>
       </div>
     </section>
@@ -1489,7 +1628,7 @@
     </section>
   </main>
 
-  <!-- ==================== ВКЛАДКА 2: ОБРАЗОВАНИЕ (ОБНОВЛЕНО) ==================== -->
+  <!-- ==================== ВКЛАДКА 2: ОБРАЗОВАНИЕ ==================== -->
   <section id="tab-education" class="ap-tab-view">
     <div class="ap-section">
       <div class="ap-container">
@@ -1499,7 +1638,7 @@
           Здесь собрана информация о моем основном и профессиональном образовании. Я постоянно учусь новому и совершенствую свои навыки в выбранной сфере.
         </p>
 
-        <!-- Карточка 1: Колледж (Текущее) с полными данными -->
+        <!-- Карточка 1: Колледж (Текущее) -->
         <article class="ap-edu-card">
           <div class="ap-edu-header">
             <div class="ap-edu-date">2025 — 2029</div>
@@ -1508,7 +1647,6 @@
           <h2 class="ap-edu-title">Южно-Уральский государственный технический колледж</h2>
           <p class="ap-edu-subtitle">Специальность «Строительство и эксплуатация зданий и сооружений»</p>
           
-          <!-- Блок с деталями обучения -->
           <div class="ap-edu-details">
             <div class="ap-edu-detail-item">
               <span class="ap-edu-detail-label">Срок обучения</span>
@@ -1525,7 +1663,7 @@
           </div>
         </article>
 
-        <!-- Карточка 2: Школа (Завершено) с обновленными данными -->
+        <!-- Карточка 2: Школа (Завершено) -->
         <article class="ap-edu-card">
           <div class="ap-edu-header">
             <div class="ap-edu-date">2016 — 2025</div>
@@ -1534,7 +1672,6 @@
           <h2 class="ap-edu-title">МАОУ "ОЦ номер 9 г Челябинска им. Родионова Е. Н."</h2>
           <p class="ap-edu-subtitle">Среднее общее образование</p>
         </article>
-
       </div>
     </div>
   </section>
