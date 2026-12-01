@@ -36,6 +36,7 @@
       min-height: 100vh;
       line-height: 1.6;
       box-sizing: border-box;
+      overflow-x: hidden;
       transition: background-color 0.25s ease, color 0.25s ease;
     }
 
@@ -65,14 +66,17 @@
     .amelina-portfolio *::after {
       box-sizing: border-box;
     }
-
+    body{
+      margin: 0;
+      padding: 0;
+    }
     .ap-container {
       max-width: 1180px;
       margin: 0 auto;
       padding: 0 24px;
     }
 
-    /* Шапка */
+    /* Шапка (изначальный десктопный вид) */
     .ap-header {
       position: sticky;
       top: 0;
@@ -114,6 +118,12 @@
       font-weight: 600;
     }
 
+    .ap-header-controls {
+      display: flex;
+      align-items: center;
+      gap: 28px;
+    }
+
     .ap-nav {
       display: flex;
       align-items: center;
@@ -150,7 +160,14 @@
       background: var(--accent);
     }
 
-    .ap-theme-btn {
+    .ap-header-actions {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+
+    .ap-theme-btn,
+    .ap-burger-btn {
       width: 36px;
       height: 36px;
       border-radius: 10px;
@@ -165,9 +182,26 @@
       transition: border-color 0.2s ease, transform 0.15s ease;
     }
 
-    .ap-theme-btn:hover {
+    .ap-theme-btn:hover,
+    .ap-burger-btn:hover {
       border-color: var(--border-hover);
       transform: translateY(-1px);
+    }
+
+    .ap-burger-btn {
+      display: none;
+    }
+
+    .ap-burger-btn .ap-icon-close {
+      display: none;
+    }
+
+    .ap-burger-btn.open .ap-icon-menu {
+      display: none;
+    }
+
+    .ap-burger-btn.open .ap-icon-close {
+      display: block;
     }
 
     /* Переключение вкладок */
@@ -533,7 +567,7 @@
       flex-shrink: 0;
     }
 
-    /* Новые секции: Нумерованные списки дисциплин и объектов */
+    /* Нумерованные списки дисциплин и объектов */
     .ap-numbered-block {
       margin-bottom: 44px;
     }
@@ -968,6 +1002,7 @@
 
     .ap-footer-links {
       display: flex;
+      flex-wrap: wrap;
       gap: 22px;
       justify-content: flex-end;
       margin-bottom: 6px;
@@ -1100,7 +1135,50 @@
       }
     }
 
+    @media (max-width: 768px) {
+      .ap-burger-btn {
+        display: inline-flex;
+      }
+      .ap-header-controls {
+        gap: 12px;
+      }
+      .ap-nav {
+        display: none;
+        position: absolute;
+        top: 100%;
+        left: 0;
+        right: 0;
+        flex-direction: column;
+        align-items: stretch;
+        gap: 4px;
+        padding: 12px 24px 18px;
+        background: var(--bg-card);
+        border-bottom: 1px solid var(--border-color);
+        box-shadow: var(--card-shadow);
+      }
+      .ap-nav.open {
+        display: flex;
+        animation: apFadeIn 0.2s ease;
+      }
+      .ap-nav .ap-nav-link {
+        text-align: left;
+        padding: 10px 12px;
+        border-radius: 10px;
+        font-size: 15px;
+      }
+      .ap-nav .ap-nav-link:hover,
+      .ap-nav .ap-nav-link.active {
+        background: var(--accent-soft);
+      }
+      .ap-nav .ap-nav-link.active::after {
+        display: none;
+      }
+    }
+
     @media (max-width: 680px) {
+      .ap-container {
+        padding: 0 16px;
+      }
       .ap-hero-grid {
         grid-template-columns: 1fr;
       }
@@ -1129,15 +1207,16 @@
         flex-direction: column;
         align-items: flex-start;
       }
-      .ap-nav {
-        gap: 16px;
-      }
-      .ap-nav-link {
-        font-size: 13px;
-      }
       .ap-edu-header {
         flex-direction: column;
         gap: 8px;
+      }
+      .ap-footer-links {
+        justify-content: flex-start;
+        gap: 14px;
+      }
+      .ap-footer-copy {
+        text-align: left;
       }
     }
   </style>
@@ -1146,24 +1225,41 @@
 
 <div class="amelina-portfolio" id="portfolioRoot">
   <!-- ШАПКА -->
-  <header class="ap-header">
+  <header class="ap-header" id="apHeader">
     <div class="ap-container ap-header-inner">
       <div class="ap-logo" onclick="switchTab('home')">
         <span class="ap-logo-surname">Гатауллина</span>
         <span class="ap-logo-name">Амелина</span>
       </div>
 
-      <nav class="ap-nav" aria-label="Основная навигация">
-        <button class="ap-nav-link active" data-tab="home" onclick="switchTab('home')">Главная</button>
-        <button class="ap-nav-link" data-tab="education" onclick="switchTab('education')">Образование</button>
-        <button class="ap-nav-link" data-tab="works" onclick="switchTab('works')">Достижения</button>
-        <button class="ap-nav-link" data-tab="contacts" onclick="switchTab('contacts')">Контакты</button>
-        <button class="ap-theme-btn" id="themeToggle" title="Переключить тему" aria-label="Переключить тему">
-          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
-            <path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"></path>
-          </svg>
-        </button>
-      </nav>
+      <div class="ap-header-controls">
+        <nav class="ap-nav" id="mainNav" aria-label="Основная навигация">
+          <button class="ap-nav-link active" data-tab="home" onclick="switchTab('home')">Главная</button>
+          <button class="ap-nav-link" data-tab="education" onclick="switchTab('education')">Образование</button>
+          <button class="ap-nav-link" data-tab="works" onclick="switchTab('works')">Достижения</button>
+          <button class="ap-nav-link" data-tab="contacts" onclick="switchTab('contacts')">Контакты</button>
+        </nav>
+
+        <div class="ap-header-actions">
+          <button class="ap-theme-btn" id="themeToggle" title="Переключить тему" aria-label="Переключить тему">
+            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+              <path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"></path>
+            </svg>
+          </button>
+
+          <button class="ap-burger-btn" id="burgerToggle" title="Меню" aria-label="Открыть меню" aria-expanded="false" aria-controls="mainNav">
+            <svg class="ap-icon-menu" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round">
+              <line x1="3" y1="6" x2="21" y2="6"></line>
+              <line x1="3" y1="12" x2="21" y2="12"></line>
+              <line x1="3" y1="18" x2="21" y2="18"></line>
+            </svg>
+            <svg class="ap-icon-close" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round">
+              <line x1="18" y1="6" x2="6" y2="18"></line>
+              <line x1="6" y1="6" x2="18" y2="18"></line>
+            </svg>
+          </button>
+        </div>
+      </div>
     </div>
   </header>
 
@@ -1357,7 +1453,7 @@
       </div>
     </section>
 
-    <!-- НОВАЯ СЕКЦИЯ: Профессиональные дисциплины и объекты деятельности -->
+    <!-- СЕКЦИЯ: Профессиональные дисциплины и объекты деятельности -->
     <section class="ap-section">
       <div class="ap-container">
         <!-- Блок 02: Ключевые профессиональные дисциплины -->
@@ -1906,6 +2002,35 @@
 </div>
 
 <script>
+  const mainNav = document.getElementById('mainNav');
+  const burgerToggle = document.getElementById('burgerToggle');
+
+  function closeMobileMenu() {
+    mainNav.classList.remove('open');
+    burgerToggle.classList.remove('open');
+    burgerToggle.setAttribute('aria-expanded', 'false');
+  }
+
+  burgerToggle.addEventListener('click', function (e) {
+    e.stopPropagation();
+    const isOpen = mainNav.classList.toggle('open');
+    burgerToggle.classList.toggle('open', isOpen);
+    burgerToggle.setAttribute('aria-expanded', String(isOpen));
+  });
+
+  document.addEventListener('click', function (e) {
+    const header = document.getElementById('apHeader');
+    if (header && !header.contains(e.target)) {
+      closeMobileMenu();
+    }
+  });
+
+  window.addEventListener('resize', function () {
+    if (window.innerWidth > 768) {
+      closeMobileMenu();
+    }
+  });
+
   function switchTab(tabId) {
     const views = document.querySelectorAll('.ap-tab-view');
     const links = document.querySelectorAll('.ap-nav-link[data-tab]');
@@ -1914,6 +2039,8 @@
     links.forEach(link => {
       link.classList.toggle('active', link.getAttribute('data-tab') === tabId);
     });
+
+    closeMobileMenu();
 
     const target = document.getElementById('tab-' + tabId);
     if (target) {
