@@ -66,7 +66,7 @@
     .amelina-portfolio *::after {
       box-sizing: border-box;
     }
-    body{
+    body {
       margin: 0;
       padding: 0;
     }
@@ -76,7 +76,7 @@
       padding: 0 24px;
     }
 
-    /* Шапка (изначальный десктопный вид) */
+    /* Шапка */
     .ap-header {
       position: sticky;
       top: 0;
@@ -266,7 +266,6 @@
     /* Главный экран (Hero 3 колонки) */
     .ap-hero {
       padding: 48px 0 64px;
-      border-bottom: 1px solid var(--border-color);
     }
 
     .ap-hero-grid {
@@ -821,7 +820,7 @@
       gap: 14px;
     }
 
-    /* Детальные кейсы (вкладка Достижения и карьера) */
+    /* Детальные кейсы */
     .ap-case-card {
       background: var(--bg-card);
       border: 1px solid var(--border-color);
@@ -1014,7 +1013,7 @@
       text-align: right;
     }
 
-    /* --- СТИЛИ ДЛЯ ОБРАЗОВАНИЯ --- */
+    /* Стили для образования */
     .ap-edu-card {
       background: var(--bg-card);
       border: 1px solid var(--border-color);
@@ -1047,7 +1046,7 @@
       text-transform: uppercase;
       letter-spacing: 0.05em;
     }
-    
+
     .ap-status-badge.completed {
       background: rgba(16, 163, 127, 0.1);
       color: var(--accent-bright);
@@ -1079,7 +1078,6 @@
       margin: 0;
     }
 
-    /* Детали колледжа */
     .ap-edu-details {
       display: grid;
       grid-template-columns: repeat(3, 1fr);
@@ -1218,12 +1216,14 @@
       .ap-footer-copy {
         text-align: left;
       }
+      
     }
   </style>
 </head>
 <body>
 
 <div class="amelina-portfolio" id="portfolioRoot">
+  <!-- ШАПКА -->
   <!-- ШАПКА -->
   <header class="ap-header" id="apHeader">
     <div class="ap-container ap-header-inner">
@@ -1235,6 +1235,7 @@
       <div class="ap-header-controls">
         <nav class="ap-nav" id="mainNav" aria-label="Основная навигация">
           <button class="ap-nav-link active" data-tab="home" onclick="switchTab('home')">Главная</button>
+          <button class="ap-nav-link" data-tab="resume" onclick="switchTab('resume')">Резюме о студенте</button>
           <button class="ap-nav-link" data-tab="education" onclick="switchTab('education')">Образование</button>
           <button class="ap-nav-link" data-tab="works" onclick="switchTab('works')">Достижения</button>
           <button class="ap-nav-link" data-tab="contacts" onclick="switchTab('contacts')">Контакты</button>
@@ -1263,9 +1264,8 @@
     </div>
   </header>
 
-  <!-- ==================== ВКЛАДКА 1: ГЛАВНАЯ И РЕЗЮМЕ ==================== -->
+  <!-- ==================== ВКЛАДКА 1: ГЛАВНАЯ ==================== -->
   <main id="tab-home" class="ap-tab-view active">
-    <!-- Главный экран (3 колонки) -->
     <section class="ap-hero">
       <div class="ap-container ap-hero-grid">
         <!-- Левая колонка: Личные навыки -->
@@ -1370,10 +1370,10 @@
           </div>
         </div>
 
-        <!-- Правая колонка: Фото + вступление -->
+        <!-- Правая колонка: Фото + био + кнопки -->
         <div class="ap-hero-right">
           <div class="ap-photo-box">
-            <img src="photo_5222069659845207083_y.jpg" alt="Гатауллина Амелина Илфатовна" />
+            <img src="photo_5224677838865245159_x.jpg" alt="Гатауллина Амелина Илфатовна" />
           </div>
 
           <div>
@@ -1384,20 +1384,23 @@
           </div>
 
           <div class="ap-btn-group">
-            <button class="ap-btn-primary" onclick="switchTab('works')">
-              Достижения и карьера
+            <button class="ap-btn-primary" onclick="switchTab('resume')">
+              Резюме о студенте
               <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
                 <line x1="5" y1="12" x2="19" y2="12"></line>
                 <polyline points="12 5 19 12 12 19"></polyline>
               </svg>
             </button>
+            <button class="ap-btn-secondary" onclick="switchTab('works')">Достижения и карьера</button>
             <button class="ap-btn-secondary" onclick="switchTab('contacts')">Связаться</button>
           </div>
         </div>
       </div>
     </section>
+  </main>
 
-    <!-- Секция: Резюме и обучение -->
+  <!-- ==================== ОТДЕЛЬНЫЙ РАЗДЕЛ: РЕЗЮМЕ О СТУДЕНТЕ ==================== -->
+  <section id="tab-resume" class="ap-tab-view">
     <section class="ap-section">
       <div class="ap-container ap-about-grid">
         <div class="ap-about-text">
@@ -1423,14 +1426,14 @@
               <div class="ap-mini-card-val">Специалист по строительству и эксплуатации зданий и сооружений</div>
             </div>
           </div>
-          
+
           <div style="margin-top: 24px;">
-             <div class="ap-eyebrow">История обучения</div>
-             <div class="ap-mini-card" style="margin-top: 10px;">
-                <div class="ap-edu-date">2016 — 2025</div>
-                <div class="ap-edu-title" style="font-size: 16px; margin-top: 4px;">МАОУ "ОЦ номер 9 г Челябинска им. Родионова Е. Н."</div>
-                <div class="ap-edu-subtitle" style="font-size: 13px;">Среднее общее образование</div>
-             </div>
+            <div class="ap-eyebrow">История обучения</div>
+            <div class="ap-mini-card" style="margin-top: 10px;">
+              <div class="ap-edu-date">2016 — 2025</div>
+              <div class="ap-edu-title" style="font-size: 16px; margin-top: 4px;">МАОУ "ОЦ номер 9 г Челябинска им. Родионова Е. Н."</div>
+              <div class="ap-edu-subtitle" style="font-size: 13px;">Среднее общее образование</div>
+            </div>
           </div>
         </div>
 
@@ -1453,10 +1456,8 @@
       </div>
     </section>
 
-    <!-- СЕКЦИЯ: Профессиональные дисциплины и объекты деятельности -->
     <section class="ap-section">
       <div class="ap-container">
-        <!-- Блок 02: Ключевые профессиональные дисциплины -->
         <div class="ap-numbered-block">
           <div class="ap-numbered-header">
             <div class="ap-numbered-title-wrap">
@@ -1510,7 +1511,6 @@
           </div>
         </div>
 
-        <!-- Блок 03: Объекты профессиональной деятельности -->
         <div class="ap-numbered-block">
           <div class="ap-numbered-header">
             <div class="ap-numbered-title-wrap">
@@ -1554,7 +1554,6 @@
       </div>
     </section>
 
-    <!-- Секция: Избранные достижения и перспективы -->
     <section class="ap-section">
       <div class="ap-container">
         <div class="ap-section-head">
@@ -1620,7 +1619,6 @@
       </div>
     </section>
 
-    <!-- Секция: Профессиональные навыки -->
     <section class="ap-section">
       <div class="ap-container">
         <div class="ap-eyebrow">Навыки</div>
@@ -1722,7 +1720,7 @@
         </div>
       </div>
     </section>
-  </main>
+  </section>
 
   <!-- ==================== ВКЛАДКА 2: ОБРАЗОВАНИЕ ==================== -->
   <section id="tab-education" class="ap-tab-view">
@@ -1734,7 +1732,6 @@
           Здесь собрана информация о моем основном и профессиональном образовании. Я постоянно учусь новому и совершенствую свои навыки в выбранной сфере.
         </p>
 
-        <!-- Карточка 1: Колледж (Текущее) -->
         <article class="ap-edu-card">
           <div class="ap-edu-header">
             <div class="ap-edu-date">2025 — 2029</div>
@@ -1742,7 +1739,7 @@
           </div>
           <h2 class="ap-edu-title">Южно-Уральский государственный технический колледж</h2>
           <p class="ap-edu-subtitle">Специальность «Строительство и эксплуатация зданий и сооружений»</p>
-          
+
           <div class="ap-edu-details">
             <div class="ap-edu-detail-item">
               <span class="ap-edu-detail-label">Срок обучения</span>
@@ -1759,7 +1756,6 @@
           </div>
         </article>
 
-        <!-- Карточка 2: Школа (Завершено) -->
         <article class="ap-edu-card">
           <div class="ap-edu-header">
             <div class="ap-edu-date">2016 — 2025</div>
@@ -1782,7 +1778,6 @@
           Подробная информация об освоении образовательной программы 08.02.01, практической подготовке в ЮУрГТК и планах профессионального роста в строительной отрасли Челябинска.
         </p>
 
-        <!-- Карточка 01: Достижения -->
         <article class="ap-case-card">
           <div class="ap-case-grid">
             <div>
@@ -1820,7 +1815,6 @@
           </div>
         </article>
 
-        <!-- Карточка 02: Практика и обучение -->
         <article class="ap-case-card">
           <div class="ap-case-grid">
             <div>
@@ -1854,7 +1848,6 @@
           </div>
         </article>
 
-        <!-- Карточка 03: Карьерный потенциал -->
         <article class="ap-case-card" style="margin-bottom:0;">
           <div class="ap-case-grid">
             <div>
@@ -1903,7 +1896,7 @@
         <div class="ap-contact-banner">
           <div class="ap-contact-cell">
             <div class="ap-profile-label">Телефон</div>
-            <a href="tel:+79995892837" class="ap-contact-val">8-999-589-28-37</a>
+            <span class="ap-contact-val">+7****37-28</span>
           </div>
           <div class="ap-contact-cell">
             <div class="ap-profile-label">Город и колледж</div>
@@ -1953,7 +1946,7 @@
           </button>
 
           <div class="ap-form-status" id="formStatus">
-            Спасибо! Сообщение подготовлено. Для оперативной связи можно также позвонить по номеру 8-999-589-28-37.
+            Спасибо! Сообщение подготовлено. Для связи также доступен номер +7****37-28.
           </div>
 
           <p class="ap-form-note">
